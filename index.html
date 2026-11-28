@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b10">
+<title>个人主页</title>
+<style>
+:root{
+  --bg:#0a0b10;
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.10);
+  --text:#e9ecf1;
+  --muted:#8c95a4;
+  --accent:#7c9cff;
+  --accent2:#5be3c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(620px 420px at 12% 6%, rgba(124,156,255,.20), transparent 70%),
+    radial-gradient(720px 520px at 88% 26%, rgba(91,227,200,.13), transparent 70%),
+    radial-gradient(900px 600px at 50% 112%, rgba(176,120,255,.16), transparent 70%);
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+
+/* ---------- 顶部 ---------- */
+.hero{padding:96px 0 72px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);
+  box-shadow:0 0 12px var(--accent2)}
+h1{
+  margin:26px 0 16px;font-size:clamp(34px,6vw,58px);line-height:1.15;
+  letter-spacing:-.02em;font-weight:800;
+  background:linear-gradient(100deg,#ffffff 15%,#9db4ff 55%,#5be3c8 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{max-width:640px;color:var(--muted);font-size:17px}
+.buttons{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:12px;
+  font-size:14.5px;text-decoration:none;transition:.25s;
+  border:1px solid var(--line);
+}
+.btn.primary{
+  background:linear-gradient(100deg,var(--accent),#6b7cff);
+  color:#0a0b10;font-weight:700;border-color:transparent;
+}
+.btn.ghost{color:var(--text);background:var(--card)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.btn.primary:hover{box-shadow:0 12px 30px rgba(124,156,255,.35)}
+
+/* ---------- 分区 ---------- */
+.section{padding:54px 0}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.head h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.head span{
+  flex:1;height:1px;
+  background:linear-gradient(90deg,var(--line),transparent);
+}
+
+/* ---------- 关于 ---------- */
+.panel{
+  border:1px solid var(--line);background:var(--card);
+  border-radius:18px;padding:26px;
+  backdrop-filter:blur(10px);
+}
+.panel p{color:#c2c9d4}
+.panel p + p{margin-top:14px}
+
+/* ---------- 技能 ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  padding:8px 15px;border-radius:10px;font-size:13.5px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:#cfd6e2;transition:.22s;
+}
+.chip:hover{border-color:rgba(124,156,255,.55);color:#fff;transform:translateY(-2px)}
+
+/* ---------- 项目 ---------- */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{
+  position:relative;padding:24px;border-radius:18px;
+  border:1px solid var(--line);background:var(--card);
+  transition:.28s;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(140deg,rgba(124,156,255,.12),transparent 55%);
+  opacity:0;transition:.28s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,156,255,.4)}
+.card:hover::after{opacity:1}
+.num{
+  font-size:12px;letter-spacing:.16em;color:var(--accent);
+  font-weight:700;position:relative;z-index:1;
+}
+.card h3{margin:10px 0 8px;font-size:17.5px;position:relative;z-index:1}
+.card p{color:var(--muted);font-size:14px;position:relative;z-index:1}
+.tagline{
+  margin-top:16px;font-size:12.5px;color:#7f8a9a;position:relative;z-index:1;
+}
+
+/* ---------- 页脚 ---------- */
+footer{
+  padding:60px 0 44px;color:#6f7887;font-size:13px;
+  border-top:1px solid rgba(255,255,255,.06);margin-top:30px;
+}
+
+/* ---------- 动效 ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero>*{animation:rise .7s both}
+.hero>*:nth-child(2){animation-delay:.08s}
+.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:560px){
+  .hero{padding:72px 0 52px}
+  .panel{padding:20px}
+  .section{padding:42px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge"><span class="dot"></span>PORTFOLIO</div>
+    <h1>把想法，<br>做成能被打开的东西。</h1>
+    <p class="sub">这里是一个安静的角落，用来放我做过的事、正在学的东西，和一些还没想清楚但很想试试的念头。</p>
+    <div class="buttons">
+      <a class="btn primary" href="#work">看看我做的事</a>
+      <a class="btn ghost" href="#about">关于我</a>
+    </div>
+  </header>
+
+  <section class="section" id="about">
+    <div class="head"><h2>关于</h2><span></span></div>
+    <div class="panel">
+      <p>一名喜欢动手的开发者，习惯从需求倒推方案，也习惯把跑通的东西记下来。</p>
+      <p>写过后端接口，也调过页面细节；喜欢结构清晰的东西，讨厌为了复杂而复杂。这个页面只用纯 HTML 写成，不为炫技，只为说明一件事：简单也能好看。</p>
+    </div>
+  </section>
+
+  <section class="section" id="skill">
+    <div class="head"><h2>会一点</h2><span></span></div>
+    <div class="chips">
+      <span class="chip">Java</span>
+      <span class="chip">Spring Boot</span>
+      <span class="chip">MySQL</span>
+      <span class="chip">HTML / CSS</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Git</span>
+      <span class="chip">Linux</span>
+      <span class="chip">还在学</span>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="head"><h2>做过的事</h2><span></span></div>
+    <div class="grid">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>项目名称 · 待补充</h3>
+        <p>一句话说明它是做什么的、解决什么问题。写清楚结果，比写技术名词更有说服力。</p>
+        <div class="tagline">标签 · 标签 · 年份</div>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>项目名称 · 待补充</h3>
+        <p>把「我做了什么」换成「它带来了什么」：速度、稳定性、省下的时间，都算。</p>
+        <div class="tagline">标签 · 标签 · 年份</div>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>项目名称 · 待补充</h3>
+        <p>没有项目也可以先留着格子，等下一次熬夜跑通的那天，把它填进来。</p>
+        <div class="tagline">标签 · 标签 · 年份</div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    用最朴素的 HTML 写成，托管在 GitHub Pages。<br>
+    不追热点，只留能打开的东西。
+  </footer>
+
+</div>
+
+</body>
+</html>

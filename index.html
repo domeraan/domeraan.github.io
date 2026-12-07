@@ -3,204 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0b10">
-<title>个人主页</title>
+<meta name="theme-color" content="#0b0d14">
+<title>domeraan · Portfolio</title>
 <style>
-:root{
-  --bg:#0a0b10;
-  --card:rgba(255,255,255,.045);
-  --line:rgba(255,255,255,.10);
-  --text:#e9ecf1;
-  --muted:#8c95a4;
-  --accent:#7c9cff;
-  --accent2:#5be3c8;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.75;
-  -webkit-font-smoothing:antialiased;
-}
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:
-    radial-gradient(620px 420px at 12% 6%, rgba(124,156,255,.20), transparent 70%),
-    radial-gradient(720px 520px at 88% 26%, rgba(91,227,200,.13), transparent 70%),
-    radial-gradient(900px 600px at 50% 112%, rgba(176,120,255,.16), transparent 70%);
-}
-.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  :root{
+    --bg:#0b0d14;
+    --bg-soft:#12151f;
+    --card:rgba(255,255,255,.045);
+    --card-hover:rgba(255,255,255,.075);
+    --line:rgba(255,255,255,.10);
+    --text:#eceef3;
+    --muted:#939cab;
+    --faint:#6b7484;
+    --accent:#7c9cff;
+    --accent-2:#5be3c8;
+    --accent-3:#b892ff;
+    --radius:20px;
+    --shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.75;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
 
-/* ---------- 顶部 ---------- */
-.hero{padding:96px 0 72px}
-.badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);
-  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);
-}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);
-  box-shadow:0 0 12px var(--accent2)}
-h1{
-  margin:26px 0 16px;font-size:clamp(34px,6vw,58px);line-height:1.15;
-  letter-spacing:-.02em;font-weight:800;
-  background:linear-gradient(100deg,#ffffff 15%,#9db4ff 55%,#5be3c8 95%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.sub{max-width:640px;color:var(--muted);font-size:17px}
-.buttons{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
-.btn{
-  display:inline-block;padding:12px 22px;border-radius:12px;
-  font-size:14.5px;text-decoration:none;transition:.25s;
-  border:1px solid var(--line);
-}
-.btn.primary{
-  background:linear-gradient(100deg,var(--accent),#6b7cff);
-  color:#0a0b10;font-weight:700;border-color:transparent;
-}
-.btn.ghost{color:var(--text);background:var(--card)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.btn.primary:hover{box-shadow:0 12px 30px rgba(124,156,255,.35)}
+  /* 背景光晕 */
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+  .aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+  .aurora span:nth-child(1){width:520px;height:520px;left:-120px;top:-140px;
+    background:radial-gradient(circle,rgba(124,156,255,.35),transparent 65%)}
+  .aurora span:nth-child(2){width:560px;height:560px;right:-160px;top:18%;
+    background:radial-gradient(circle,rgba(91,227,200,.22),transparent 65%)}
+  .aurora span:nth-child(3){width:600px;height:600px;left:30%;bottom:-240px;
+    background:radial-gradient(circle,rgba(184,146,255,.24),transparent 65%)}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- 分区 ---------- */
-.section{padding:54px 0}
-.head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
-.head h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
-.head span{
-  flex:1;height:1px;
-  background:linear-gradient(90deg,var(--line),transparent);
-}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
 
-/* ---------- 关于 ---------- */
-.panel{
-  border:1px solid var(--line);background:var(--card);
-  border-radius:18px;padding:26px;
-  backdrop-filter:blur(10px);
-}
-.panel p{color:#c2c9d4}
-.panel p + p{margin-top:14px}
+  /* 导航 */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(11,13,20,.7);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-inner{max-width:1000px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;letter-spacing:-.01em;font-size:16px}
+  .logo em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:#fff}
+  @media(max-width:600px){.nav-links{gap:16px;font-size:13px}}
 
-/* ---------- 技能 ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{
-  padding:8px 15px;border-radius:10px;font-size:13.5px;
-  border:1px solid var(--line);background:rgba(255,255,255,.03);
-  color:#cfd6e2;transition:.22s;
-}
-.chip:hover{border-color:rgba(124,156,255,.55);color:#fff;transform:translateY(-2px)}
+  /* Hero */
+  .hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);font-size:12.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);width:max-content}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px var(--accent-2)}
+  h1{margin:28px 0 20px;font-size:clamp(36px,7vw,62px);line-height:1.12;font-weight:800;letter-spacing:-.025em}
+  h1 .grad{background:linear-gradient(100deg,#fff 10%,#9db4ff 50%,#5be3c8 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{max-width:620px;color:var(--muted);font-size:17px}
+  .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:13px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 23px;border-radius:13px;
+    font-size:14.5px;transition:transform .25s,box-shadow .25s,border-color .25s;border:1px solid var(--line)}
+  .btn.primary{background:linear-gradient(100deg,var(--accent),#6b7cff);color:#0b0d14;font-weight:700;border-color:transparent}
+  .btn.ghost{color:var(--text);background:var(--card)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary:hover{box-shadow:0 14px 34px rgba(124,156,255,.32)}
 
-/* ---------- 项目 ---------- */
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{
-  position:relative;padding:24px;border-radius:18px;
-  border:1px solid var(--line);background:var(--card);
-  transition:.28s;overflow:hidden;
-}
-.card::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(140deg,rgba(124,156,255,.12),transparent 55%);
-  opacity:0;transition:.28s;
-}
-.card:hover{transform:translateY(-4px);border-color:rgba(124,156,255,.4)}
-.card:hover::after{opacity:1}
-.num{
-  font-size:12px;letter-spacing:.16em;color:var(--accent);
-  font-weight:700;position:relative;z-index:1;
-}
-.card h3{margin:10px 0 8px;font-size:17.5px;position:relative;z-index:1}
-.card p{color:var(--muted);font-size:14px;position:relative;z-index:1}
-.tagline{
-  margin-top:16px;font-size:12.5px;color:#7f8a9a;position:relative;z-index:1;
-}
+  .stats{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:620px}
+  .stat{padding:20px;border:1px solid var(--line);background:var(--card);border-radius:16px}
+  .stat b{display:block;font-size:22px;letter-spacing:-.01em}
+  .stat span{font-size:13px;color:var(--muted)}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
 
-/* ---------- 页脚 ---------- */
-footer{
-  padding:60px 0 44px;color:#6f7887;font-size:13px;
-  border-top:1px solid rgba(255,255,255,.06);margin-top:30px;
-}
+  /* 区块 */
+  section{padding:64px 0}
+  .head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+  .head h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
+  .head .index{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.14em}
+  .head span.line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
-/* ---------- 动效 ---------- */
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero>*{animation:rise .7s both}
-.hero>*:nth-child(2){animation-delay:.08s}
-.hero>*:nth-child(3){animation-delay:.16s}
-.hero>*:nth-child(4){animation-delay:.24s}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .panel{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:28px;backdrop-filter:blur(10px)}
+  .panel p{color:#c4cbd6}
+  .panel p + p{margin-top:14px}
 
-@media (max-width:560px){
-  .hero{padding:72px 0 52px}
-  .panel{padding:20px}
-  .section{padding:42px 0}
-}
+  /* 技能 */
+  .skill-group{margin-bottom:22px}
+  .skill-group h3{font-size:14px;color:var(--faint);font-weight:600;letter-spacing:.06em;margin-bottom:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:9px 16px;border-radius:11px;font-size:13.5px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:#d2d8e2;transition:.22s}
+  .chip:hover{border-color:rgba(124,156,255,.55);color:#fff;transform:translateY(-2px);background:var(--card-hover)}
+
+  /* 项目 */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .card{position:relative;padding:26px;border-radius:var(--radius);border:1px solid var(--line);
+    background:var(--card);transition:.28s;overflow:hidden}
+  .card::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(140deg,rgba(124,156,255,.13),transparent 55%);opacity:0;transition:.28s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(124,156,255,.4);background:var(--card-hover)}
+  .card:hover::after{opacity:1}
+  .num{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:700;position:relative;z-index:1}
+  .card h3{margin:12px 0 9px;font-size:17.5px;position:relative;z-index:1}
+  .card p{color:var(--muted);font-size:14px;position:relative;z-index:1}
+  .tagline{margin-top:18px;font-size:12.5px;color:#7f8a9a;position:relative;z-index:1}
+
+  /* 联系 / 页脚 */
+  .contact{text-align:center;padding:70px 0 50px}
+  .contact h2{font-size:clamp(24px,4vw,32px);margin-bottom:14px}
+  .contact p{color:var(--muted);max-width:460px;margin:0 auto 26px}
+  footer{border-top:1px solid rgba(255,255,255,.06);padding:30px 0;color:#6f7887;font-size:13px;text-align:center}
+
+  /* 滚动显现 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="grain"></div>
 
-  <header class="hero">
-    <div class="badge"><span class="dot"></span>PORTFOLIO</div>
-    <h1>把想法，<br>做成能被打开的东西。</h1>
-    <p class="sub">这里是一个安静的角落，用来放我做过的事、正在学的东西，和一些还没想清楚但很想试试的念头。</p>
-    <div class="buttons">
-      <a class="btn primary" href="#work">看看我做的事</a>
-      <a class="btn ghost" href="#about">关于我</a>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top">domeraan<em>.</em>dev</a>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
+      <a href="#projects">项目</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header class="hero reveal">
+    <div class="badge"><span class="dot"></span> Available to learn &amp; build</div>
+    <h1>你好，我是 <span class="grad">domeraan</span><br>Java 方向的学习者。</h1>
+    <p class="sub">专注打好 Java 后端基础，同步练习 MySQL、前端页面与 Git 协作。这个页面用纯 HTML + CSS + 少量原生 JS 写成，托管在 GitHub Pages。</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">查看项目</a>
+      <a class="btn ghost" href="https://github.com/domeraan" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Java</b><span>主攻语言 · 后端基础</span></div>
+      <div class="stat"><b>MySQL</b><span>数据存储与查询</span></div>
+      <div class="stat"><b>Web</b><span>HTML / CSS / JavaScript</span></div>
     </div>
   </header>
 
-  <section class="section" id="about">
-    <div class="head"><h2>关于</h2><span></span></div>
+  <section id="about" class="reveal">
+    <div class="head"><span class="index">01</span><h2>关于我</h2><span class="line"></span></div>
     <div class="panel">
-      <p>一名喜欢动手的开发者，习惯从需求倒推方案，也习惯把跑通的东西记下来。</p>
-      <p>写过后端接口，也调过页面细节；喜欢结构清晰的东西，讨厌为了复杂而复杂。这个页面只用纯 HTML 写成，不为炫技，只为说明一件事：简单也能好看。</p>
+      <p>软件技术专业在读，按阶段推进 Java 学习路线：从控制台基础项目，到数据库交互，再到 Web 页面与后端接口。</p>
+      <p>习惯把跑通的代码和踩过的坑记录成复盘文档，重视结构清晰、命名规范和能反复运行的结果，而不是堆技术名词。</p>
     </div>
   </section>
 
-  <section class="section" id="skill">
-    <div class="head"><h2>会一点</h2><span></span></div>
-    <div class="chips">
-      <span class="chip">Java</span>
-      <span class="chip">Spring Boot</span>
-      <span class="chip">MySQL</span>
-      <span class="chip">HTML / CSS</span>
-      <span class="chip">JavaScript</span>
-      <span class="chip">Git</span>
-      <span class="chip">Linux</span>
-      <span class="chip">还在学</span>
+  <section id="skills" class="reveal">
+    <div class="head"><span class="index">02</span><h2>技能栈</h2><span class="line"></span></div>
+    <div class="panel">
+      <div class="skill-group">
+        <h3>后端 · 数据</h3>
+        <div class="chips">
+          <span class="chip">Java</span>
+          <span class="chip">Spring Boot</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">JDBC</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>前端 · 工具</h3>
+        <div class="chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Git / GitHub</span>
+          <span class="chip">Linux</span>
+        </div>
+      </div>
+      <div class="skill-group" style="margin-bottom:0">
+        <h3>持续学习</h3>
+        <div class="chips">
+          <span class="chip">后端框架</span>
+          <span class="chip">项目实战</span>
+          <span class="chip">求职准备</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="work">
-    <div class="head"><h2>做过的事</h2><span></span></div>
+  <section id="projects" class="reveal">
+    <div class="head"><span class="index">03</span><h2>项目</h2><span class="line"></span></div>
     <div class="grid">
       <article class="card">
         <div class="num">01</div>
-        <h3>项目名称 · 待补充</h3>
-        <p>一句话说明它是做什么的、解决什么问题。写清楚结果，比写技术名词更有说服力。</p>
-        <div class="tagline">标签 · 标签 · 年份</div>
+        <h3>学生成绩管理系统（控制台版）</h3>
+        <p>Java 控制台项目：封装 Student 实体，用集合管理学生，实现增删改查、查询与平均分统计。</p>
+        <div class="tagline">Java · ArrayList · Scanner · 阶段练习</div>
       </article>
       <article class="card">
         <div class="num">02</div>
-        <h3>项目名称 · 待补充</h3>
-        <p>把「我做了什么」换成「它带来了什么」：速度、稳定性、省下的时间，都算。</p>
-        <div class="tagline">标签 · 标签 · 年份</div>
+        <h3>Web 页面练手 · 待补充</h3>
+        <p>后续把数据库交互和前端页面结合起来，补充完整的页面展示与表单操作。</p>
+        <div class="tagline">HTML / CSS / JS · MySQL · 规划中</div>
       </article>
       <article class="card">
         <div class="num">03</div>
-        <h3>项目名称 · 待补充</h3>
-        <p>没有项目也可以先留着格子，等下一次熬夜跑通的那天，把它填进来。</p>
-        <div class="tagline">标签 · 标签 · 年份</div>
+        <h3>下一阶段项目 · 占位</h3>
+        <p>每跑通一个项目就更新这里：写清楚解决了什么问题、用了什么技术、最终效果如何。</p>
+        <div class="tagline">持续更新中</div>
       </article>
     </div>
   </section>
 
-  <footer>
-    用最朴素的 HTML 写成，托管在 GitHub Pages。<br>
-    不追热点，只留能打开的东西。
-  </footer>
+  <section id="contact" class="contact reveal">
+    <h2>保持联系</h2>
+    <p>如果想查看代码或交流学习路线，可以从 GitHub 主页进入；项目和文档会随阶段推进持续补充。</p>
+    <a class="btn primary" href="https://github.com/domeraan" target="_blank" rel="noopener">访问 GitHub ↗</a>
+  </section>
 
 </div>
+
+<footer>
+  © <span id="year"></span> domeraan · Built with plain HTML, CSS &amp; JavaScript · Hosted on GitHub Pages
+</footer>
+
+<script>
+  // 页脚年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 滚动显现
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
